@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Expense Tracker — Smart Campus Finance</title>
+  <meta name="description" content="A modern, responsive Student Expense Tracker to manage daily expenses, monthly budgets, history, and visual spending reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="url(#logoGrad)" />
+              <path d="M11 15.5C11 13.8431 12.3431 12.5 14 12.5H26C27.6569 12.5 29 13.8431 29 15.5V25.5C29 27.1569 27.6569 28.5 26 28.5H14C12.3431 28.5 11 27.1569 11 25.5V15.5Z" stroke="white" stroke-width="2" />
+              <path d="M11 17.5H29" stroke="#DDD6FE" stroke-width="2" />
+              <circle cx="24" cy="22.5" r="2" fill="#C4B5FD" />
+              <path d="M15 9.5L20 7L25 9.5" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#4F46E5" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Student Expense</span>
+            <span class="brand-subtitle">Tracker</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Menu</p>
+        <ul class="nav-list">
+          <li>
+            <button class="nav-item active" type="button" data-nav="dashboard" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                  <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                  <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" type="button" data-nav="add-expense">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="8" x2="12" y2="16" />
+                  <line x1="8" y1="12" x2="16" y2="12" />
+                </svg>
+              </span>
+              <span>Add Expense</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" type="button" data-nav="history">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <span>Expense History</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" type="button" data-nav="budget">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </span>
+              <span>Budget Management</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" type="button" data-nav="reports">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </span>
+              <span>Reports</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Mini Budget Meter -->
+      <div class="sidebar-footer">
+        <div class="sidebar-budget-card">
+          <div class="sidebar-budget-top">
+            <span class="sidebar-budget-label">Monthly Budget</span>
+            <span id="sidebar-budget-pct" class="sidebar-budget-pct">0%</span>
+          </div>
+          <div class="sidebar-progress-track">
+            <div id="sidebar-progress-fill" class="sidebar-progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="sidebar-budget-note" class="sidebar-budget-note">$0.00 left this month</p>
+          <button type="button" class="sidebar-budget-btn" data-nav="budget">Manage Budget</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn sidebar-open-btn" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Overview of your student spending &amp; budget</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="current-month-pill" class="month-pill" title="Active tracking month"></span>
+          <button id="header-add-btn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Expense</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="main-content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-labelledby="page-title">
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+            <div class="welcome-content">
+              <span class="welcome-badge">Student Finance Hub</span>
+              <h2 id="welcome-greeting" class="welcome-title">Welcome back, Student!</h2>
+              <p id="welcome-summary" class="welcome-text">Track your daily campus expenses, stay under your monthly budget, and monitor spending habits effortlessly.</p>
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn btn-light" data-nav="add-expense">+ Record Expense</button>
+              <button type="button" class="btn btn-ghost-light" data-nav="reports">View Reports</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Expenses</span>
+                <span class="kpi-icon kpi-icon-navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </span>
+              </div>
+              <p id="kpi-total-expenses" class="kpi-value">$0.00</p>
+              <span class="kpi-meta">All recorded expenses</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Monthly Expenses</span>
+                <span class="kpi-icon kpi-icon-purple" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+              </div>
+              <p id="kpi-monthly-expenses" class="kpi-value">$0.00</p>
+              <span id="kpi-month-label" class="kpi-meta">Current month</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Transactions</span>
+                <span class="kpi-icon kpi-icon-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </span>
+              </div>
+              <p id="kpi-total-transactions" class="kpi-value">0</p>
+              <span id="kpi-monthly-count" class="kpi-meta">0 this month</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Remaining Budget</span>
+                <span id="kpi-budget-icon" class="kpi-icon kpi-icon-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </span>
+              </div>
+              <p id="kpi-remaining-budget" class="kpi-value">$0.00</p>
+              <span id="kpi-budget-meta" class="kpi-meta">Of $0.00 monthly limit</span>
+            </article>
+          </div>
+
+          <!-- Dashboard Middle Grid -->
+          <div class="dashboard-grid">
+            <!-- Category Chart Preview -->
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Spending by Category</h3>
+                  <p class="card-subtitle">Visual breakdown of your expenses</p>
+                </div>
+                <div class="segmented-control" role="group" aria-label="Dashboard chart timeframe">
+                  <button type="button" class="seg-btn active" data-dash-scope="month">This Month</button>
+                  <button type="button" class="seg-btn" data-dash-scope="all">All Time</button>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="canvas-wrap donut-wrap">
+                  <canvas id="dash-category-chart" width="240" height="240" aria-label="Dashboard category expense chart"></canvas>
+                  <div class="donut-center">
+                    <span class="donut-center-label">Total</span>
+                    <strong id="dash-donut-total" class="donut-center-value">$0.00</strong>
+                  </div>
+                </div>
+                <ul id="dash-category-legend" class="chart-legend"></ul>
+              </div>
+            </article>
+
+            <!-- Budget Health Card -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Monthly Budget Status</h3>
+                  <p class="card-subtitle">Automatic tracking for current month</p>
+                </div>
+                <button type="button" class="link-btn" data-nav="budget">Edit Limit →</button>
+              </div>
+              <div class="budget-health-body">
+                <div class="budget-stats-row">
+                  <div>
+                    <span class="mini-label">Spent This Month</span>
+                    <p id="dash-budget-spent" class="stat-strong">$0.00</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="mini-label">Monthly Limit</span>
+                    <p id="dash-budget-limit" class="stat-strong">$0.00</p>
+                  </div>
+                </div>
+                <div class="progress-track-lg">
+                  <div id="dash-budget-bar" class="progress-fill-lg" style="width: 0%"></div>
+                </div>
+                <div class="budget-status-footer">
+                  <span id="dash-budget-badge" class="status-pill status-healthy">On Track</span>
+                  <span id="dash-budget-percent" class="budget-percent-text">0% used</span>
+                </div>
+                <div class="top-category-callout">
+                  <span class="callout-label">Top Category This Month</span>
+                  <div id="dash-top-category" class="callout-value">No expenses yet</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Transactions -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Transactions</h3>
+                <p class="card-subtitle">Your latest 5 recorded expenses</p>
+              </div>
+              <button type="button" class="link-btn" data-nav="history">View All History →</button>
+            </div>
+            <div class="table-responsive">
+              <table class="expense-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th class="text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-expenses-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 2: ADD EXPENSE -->
+        <section id="view-add-expense" class="view" hidden>
+          <div class="two-col-grid">
+            <article class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Add New Expense</h2>
+                  <p class="card-subtitle">Enter expense details below to save to your tracker</p>
+                </div>
+              </div>
+
+              <div id="form-success-banner" class="alert alert-success" role="status" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="form-success-text">Expense added successfully!</span>
+              </div>
+
+              <form id="add-expense-form" class="expense-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="expense-amount" class="form-label">Amount ($) <span class="required">*</span></label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix">$</span>
+                      <input type="number" id="expense-amount" name="amount" class="form-control has-prefix" placeholder="0.00" step="0.01" min="0.01" required />
+                    </div>
+                    <p id="error-amount" class="field-error" role="alert"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="expense-date" class="form-label">Expense Date <span class="required">*</span></label>
+                    <input type="date" id="expense-date" name="date" class="form-control" required />
+                    <p id="error-date" class="field-error" role="alert"></p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="expense-category" class="form-label">Category <span class="required">*</span></label>
+                  <select id="expense-category" name="category" class="form-control" required>
+                    <option value="">Select a category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="category-quick-picks" aria-label="Quick category selection">
+                    <button type="button" class="cat-chip" data-cat-pick="Food">Food</button>
+                    <button type="button" class="cat-chip" data-cat-pick="Travel">Travel</button>
+                    <button type="button" class="cat-chip" data-cat-pick="Shopping">Shopping</button>
+                    <button type="button" class="cat-chip" data-cat-pick="Education">Education</button>
+                    <button type="button" class="cat-chip" data-cat-pick="Entertainment">Entertainment</button>
+                    <button type="button" class="cat-chip" data-cat-pick="Other">Other</button>
+                  </div>
+                  <p id="error-category" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="expense-description" class="form-label">Description <span class="required">*</span></label>
+                  <input type="text" id="expense-description" name="description" class="form-control" placeholder="e.g., Campus coffee, Bus pass, Data Structures textbook" maxlength="80" required />
+                  <div class="input-hint-row">
+                    <p id="error-description" class="field-error" role="alert"></p>
+                    <span id="desc-char-count" class="char-counter">0 / 80</span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                      <polyline points="17 21 17 13 7 13 7 21" />
+                      <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                    <span>Save Expense</span>
+                  </button>
+                  <button type="button" id="reset-expense-form-btn" class="btn btn-secondary btn-lg">Clear Form</button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Side Panel: Live Snapshot & Latest Entries -->
+            <div class="stack-col">
+              <article class="card highlight-card">
+                <h3 class="card-title">Budget Impact</h3>
+                <p class="card-subtitle">Live status for the current month</p>
+                <div class="impact-metrics">
+                  <div class="impact-item">
+                    <span>Spent This Month</span>
+                    <strong id="add-view-spent">$0.00</strong>
+                  </div>
+                  <div class="impact-item">
+                    <span>Remaining Budget</span>
+                    <strong id="add-view-remaining">$0.00</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Latest Entries</h3>
+                    <p class="card-subtitle">Recently saved transactions</p>
+                  </div>
+                  <button type="button" class="link-btn" data-nav="history">Full List →</button>
+                </div>
+                <ul id="add-view-recent-list" class="mini-expense-list"></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: EXPENSE HISTORY -->
+        <section id="view-history" class="view" hidden>
+          <article class="card">
+            <div class="card-header history-header">
+              <div>
+                <h2 class="card-title">Expense History</h2>
+                <p class="card-subtitle">Search, filter, and manage all recorded expenses</p>
+              </div>
+              <div class="history-header-actions">
+                <button type="button" id="restore-sample-btn" class="btn btn-secondary">Load Sample Data</button>
+                <button type="button" id="clear-all-btn" class="btn btn-danger-outline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  <span>Clear All</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" id="history-search" class="form-control search-input" placeholder="Search by description, category, or amount..." aria-label="Search expenses" />
+              </div>
+
+              <div class="filter-selects">
+                <select id="history-category-filter" class="form-control" aria-label="Filter by category">
+                  <option value="All">All Categories</option>
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Education">Education</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <select id="history-sort" class="form-control" aria-label="Sort expenses">
+                  <option value="date-desc">Newest First</option>
+                  <option value="date-asc">Oldest First</option>
+                  <option value="amount-desc">Highest Amount</option>
+                  <option value="amount-asc">Lowest Amount</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="history-summary-bar">
+              <span id="history-count-label">Showing 0 transactions</span>
+              <span id="history-filtered-total" class="history-total-pill">Filtered Total: $0.00</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="expense-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="history-expenses-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="history-empty-state" class="empty-state" hidden>
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M8 15h8" />
+                  <line x1="9" y1="9" x2="9.01" y2="9" />
+                  <line x1="15" y1="9" x2="15.01" y2="9" />
+                </svg>
+              </div>
+              <h3 id="empty-state-title">No matching expenses found</h3>
+              <p id="empty-state-desc">Try clearing your search or add a new expense to get started.</p>
+              <div class="empty-actions">
+                <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset Filters</button>
+                <button type="button" class="btn btn-primary" data-nav="add-expense">+ Add Expense</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: BUDGET MANAGEMENT -->
+        <section id="view-budget" class="view" hidden>
+          <div class="two-col-grid">
+            <!-- Set Budget Form -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Monthly Budget Settings</h2>
+                  <p class="card-subtitle">Set your spending limit for each month</p>
+                </div>
+              </div>
+
+              <div id="budget-success-banner" class="alert alert-success" role="status" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span id="budget-success-text">Monthly budget updated!</span>
+              </div>
+
+              <form id="budget-form" class="expense-form" novalidate>
+                <div class="form-group">
+                  <label for="monthly-budget-input" class="form-label">Monthly Budget Limit ($) <span class="required">*</span></label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="monthly-budget-input" class="form-control has-prefix" placeholder="800.00" step="1" min="1" required />
+                  </div>
+                  <p id="error-budget" class="field-error" role="alert"></p>
+                </div>
+
+                <div class="preset-section">
+                  <span class="mini-label">Quick Student Presets</span>
+                  <div class="preset-chips">
+                    <button type="button" class="preset-chip" data-budget-preset="400">$400</button>
+                    <button type="button" class="preset-chip" data-budget-preset="600">$600</button>
+                    <button type="button" class="preset-chip" data-budget-preset="800">$800</button>
+                    <button type="button" class="preset-chip" data-budget-preset="1000">$1,000</button>
+                    <button type="button" class="preset-chip" data-budget-preset="1200">$1,200</button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg">Save Monthly Budget</button>
+              </form>
+            </article>
+
+            <!-- Budget Progress Card -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Current Month Progress</h3>
+                  <p id="budget-month-subtitle" class="card-subtitle">Tracking your spending against budget</p>
+                </div>
+                <span id="budget-view-badge" class="status-pill status-healthy">On Track</span>
+              </div>
+
+              <div class="budget-metrics-grid">
+                <div class="budget-metric-box">
+                  <span class="mini-label">Monthly Limit</span>
+                  <strong id="budget-view-limit">$0.00</strong>
+                </div>
+                <div class="budget-metric-box">
+                  <span class="mini-label">Spent</span>
+                  <strong id="budget-view-spent">$0.00</strong>
+                </div>
+                <div class="budget-metric-box">
+                  <span class="mini-label">Remaining</span>
+                  <strong id="budget-view-remaining">$0.00</strong>
+                </div>
+              </div>
+
+              <div class="progress-wrapper">
+                <div class="progress-header">
+                  <span>Budget Utilization</span>
+                  <strong id="budget-view-percent">0%</strong>
+                </div>
+                <div class="progress-track-lg">
+                  <div id="budget-view-bar" class="progress-fill-lg" style="width: 0%"></div>
+                </div>
+                <p id="budget-guidance-text" class="budget-guidance">You are doing great! Keep tracking your expenses.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Category Allocation Breakdown -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Category Breakdown Against Budget</h3>
+                <p class="card-subtitle">How each category contributes to your current month spending</p>
+              </div>
+            </div>
+            <div id="budget-category-breakdown" class="budget-cat-grid"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 5: REPORTS -->
+        <section id="view-reports" class="view" hidden>
+          <div class="reports-toolbar">
+            <div>
+              <h2 class="section-heading">Financial Reports &amp; Analytics</h2>
+              <p class="card-subtitle">Interactive charts that update automatically with every transaction</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Report category scope">
+              <button type="button" class="seg-btn active" data-report-scope="all">All Time</button>
+              <button type="button" class="seg-btn" data-report-scope="month">This Month</button>
+            </div>
+          </div>
+
+          <div class="reports-charts-grid">
+            <!-- Category Donut Chart -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Category-Wise Expense Share</h3>
+                  <p id="report-donut-subtitle" class="card-subtitle">All-time distribution across 6 categories</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="canvas-wrap donut-wrap">
+                  <canvas id="report-category-donut" width="250" height="250" aria-label="Category expense distribution chart"></canvas>
+                  <div class="donut-center">
+                    <span class="donut-center-label">Total</span>
+                    <strong id="report-donut-total" class="donut-center-value">$0.00</strong>
+                  </div>
+                </div>
+                <ul id="report-category-legend" class="chart-legend"></ul>
+              </div>
+            </article>
+
+            <!-- Category Bar Chart -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Category Comparison</h3>
+                  <p class="card-subtitle">Total amount spent per category</p>
+                </div>
+              </div>
+              <div class="canvas-wrap bar-wrap">
+                <canvas id="report-category-bar" width="520" height="260" aria-label="Category comparison bar chart"></canvas>
+              </div>
+            </article>
+          </div>
+
+          <!-- Monthly Trend Bar Chart -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Expense Trend</h3>
+                <p class="card-subtitle">Monthly totals compared against your monthly budget target</p>
+              </div>
+              <span id="report-budget-ref" class="budget-ref-badge">Budget Line: $0.00</span>
+            </div>
+            <div class="canvas-wrap trend-wrap">
+              <canvas id="report-monthly-chart" width="900" height="290" aria-label="Monthly expense summary chart"></canvas>
+            </div>
+          </article>
+
+          <!-- Monthly Expense Summary Table -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Expense Summary</h3>
+                <p class="card-subtitle">Month-by-month breakdown of transactions and budget performance</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="expense-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th class="text-center">Transactions</th>
+                    <th class="text-right">Total Spent</th>
+                    <th class="text-right">Avg / Transaction</th>
+                    <th class="text-center">vs. Monthly Budget</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-summary-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <!-- Clean Footer -->
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span class="footer-brand">Student Expense Tracker</span>
+          <span class="footer-sep">&bull;</span>
+          <span>Data saved automatically in browser localStorage</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link" data-nav="dashboard">Dashboard</button>
+          <button type="button" class="footer-link" data-nav="add-expense">Add Expense</button>
+          <button type="button" class="footer-link" data-nav="history">History</button>
+          <button type="button" class="footer-link" data-nav="budget">Budget</button>
+          <button type="button" class="footer-link" data-nav="reports">Reports</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-icon-danger" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <h3 id="confirm-modal-title" class="modal-title">Clear All Transactions?</h3>
+      <p id="confirm-modal-desc" class="modal-desc">This will permanently remove all recorded expenses from your browser storage. You can reload sample data later if needed.</p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-proceed-btn" class="btn btn-danger">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Hover Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
